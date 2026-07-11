@@ -2,6 +2,23 @@
 
 Fast block-level file diffs (e.g. for VM disk images) using CoW filesystem metadata
 
+Check out the technical writeup [here](https://cognition.ai/blog/blockdiff).
+
+## Requirements
+
+- **Linux only** — uses `fiemap` and `copy_file_range` (ext4/xfs/btrfs, etc.)
+- Rust 1.70+
+
+## Build & test
+
+```bash
+cargo build --release
+cargo test
+cargo clippy -- -D warnings
+```
+
+Integration tests exercise `create → apply` roundtrips on a Linux filesystem with fiemap support.
+
 ## Usage
 
 ### File snapshots
